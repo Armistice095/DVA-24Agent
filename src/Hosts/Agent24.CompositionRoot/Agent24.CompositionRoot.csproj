@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../Modules/Tenancy/Agent24.Tenancy.Infrastructure/Agent24.Tenancy.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Channels/Agent24.Channels.Infrastructure/Agent24.Channels.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Conversations/Agent24.Conversations.Infrastructure/Agent24.Conversations.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Agent/Agent24.Agent.Infrastructure/Agent24.Agent.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Catalog/Agent24.Catalog.Infrastructure/Agent24.Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Orders/Agent24.Orders.Infrastructure/Agent24.Orders.Infrastructure.csproj" />
+    <ProjectReference Include="../../Modules/Payments/Agent24.Payments.Infrastructure/Agent24.Payments.Infrastructure.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+  </ItemGroup>
+
+</Project>

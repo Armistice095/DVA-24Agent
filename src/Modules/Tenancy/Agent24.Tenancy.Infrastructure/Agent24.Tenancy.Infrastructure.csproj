@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <ProjectReference Include="../Agent24.Tenancy.Application/Agent24.Tenancy.Application.csproj" />
+    <ProjectReference Include="../Agent24.Tenancy.Domain/Agent24.Tenancy.Domain.csproj" />
+    <ProjectReference Include="../Agent24.Tenancy.Contracts/Agent24.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+  </ItemGroup>
+
+</Project>

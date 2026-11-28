@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.SharedKernel/Agent24.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Application.Abstractions/Agent24.Application.Abstractions.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Domain/Agent24.Tenancy.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Application/Agent24.Tenancy.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Infrastructure/Agent24.Tenancy.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Modèle par défaut : choisis-le avec /models dans OpenCode (les modèles gratuits changent).
+  // Quand tu en as un qui te convient, décommente la ligne et colle l'identifiant exact affiché.
+  // "model": "opencode/<identifiant-du-modele>",
+
+  // Règles ordonnées : la DERNIÈRE règle qui correspond gagne. Sans règle correspondante : demande.
+  "permissions": [
+    // Lecture : les fichiers d'environnement (secrets) sont interdits, l'exemple reste lisible.
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    // Modifications sensibles : la vision est figée, la CI se modifie en connaissance de cause.
+    { "action": "edit", "resource": "docs/00-vision.md", "effect": "deny" },
+    { "action": "edit", "resource": ".github/*", "effect": "ask" },
+
+    // Sorties du projet : confirmation avant d'écrire ou lire ailleurs.
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    // Shell : tout est soumis à confirmation, sauf les commandes courantes et sûres.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "dotnet build *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet test *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet restore *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet format *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet list *", "effect": "allow" },
+    { "action": "shell", "resource": "python tools/progress.py *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 tools/progress.py *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+
+    // Interdits : publication, suppression de données, destruction de volumes et de base.
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "docker volume rm *", "effect": "deny" },
+    { "action": "shell", "resource": "docker system prune *", "effect": "deny" },
+    { "action": "shell", "resource": "docker compose down -v *", "effect": "deny" },
+    { "action": "shell", "resource": "dotnet ef database drop *", "effect": "deny" }
+  ]
+}

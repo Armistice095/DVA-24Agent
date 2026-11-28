@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets et environnement local
+.env
+appsettings.*.local.json
+secrets.json
+
+# Divers
+*.log
+.DS_Store

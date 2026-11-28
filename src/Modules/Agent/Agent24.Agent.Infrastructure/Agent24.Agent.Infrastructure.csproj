@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Agent24.Agent.Application/Agent24.Agent.Application.csproj" />
+    <ProjectReference Include="../Agent24.Agent.Domain/Agent24.Agent.Domain.csproj" />
+    <ProjectReference Include="../Agent24.Agent.Contracts/Agent24.Agent.Contracts.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+  </ItemGroup>
+
+</Project>

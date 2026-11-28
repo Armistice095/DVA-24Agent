@@ -1,0 +1,40 @@
+# Surcharge de deploy/dev/docker-compose.yml pour le devcontainer : ajoute le conteneur de travail "app".
+# Les fichiers appsettings.Development.json visent "localhost" ; ici les services sont des conteneurs voisins,
+# donc on redirige par variables d'environnement (elles priment sur appsettings) sans toucher aux fichiers.
+# Les identifiants sont ceux de deploy/dev/initdb/01-roles.sql et .env.example (développement uniquement).
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:noble
+    command: sleep infinity
+    volumes:
+      # Chemin relatif au PREMIER fichier compose (deploy/dev) : trois niveaux au-dessus = dossier parent du dépôt.
+      - ../../..:/workspaces:cached
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+      - seq
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DOTNET_ENVIRONMENT: Development
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # Moins gourmand en mémoire : un seul nœud de build, pas de serveur de compilation persistant.
+      DOTNET_gcServer: "0"
+      UseSharedCompilation: "false"
+      MSBUILDDISABLENODEREUSE: "1"
+
+      ConnectionStrings__Agent24Db: "Host=postgres;Port=5432;Database=agent24;Username=agent24_app;Password=agent24_app_dev_password"
+      ConnectionStrings__Agent24Admin: "Host=postgres;Port=5432;Database=agent24;Username=agent24;Password=agent24_dev_password"
+      Outbox__ConnectionString: "Host=postgres;Port=5432;Database=agent24;Username=agent24_relay;Password=agent24_relay_dev_password;Application Name=agent24-relay"
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: agent24
+      RabbitMq__Password: agent24_dev_password
+      Observability__SeqUrl: http://seq:80
+      Observability__OtlpTracesEndpoint: http://seq:80/ingest/otlp/v1/traces
+
+      # Tests d'intégration (voir les fixtures de tests/*).
+      AGENT24_TEST_ADMIN_CONNECTION: "Host=postgres;Port=5432;Username=agent24;Password=agent24_dev_password;Database=postgres"
+      AGENT24_TEST_RABBITMQ_HOST: rabbitmq
+      AGENT24_TEST_RABBITMQ_USER: agent24
+      AGENT24_TEST_RABBITMQ_PASSWORD: agent24_dev_password

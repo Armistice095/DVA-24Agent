@@ -1,0 +1,71 @@
+# Pipeline d'intégration continue (GitHub Actions).
+# Si le dépôt est hébergé ailleurs, reprendre les mêmes étapes (restore, build, test, audit des dépendances).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    # PostgreSQL et RabbitMQ pour les tests d'intégration (isolation multi-tenant, outbox et inbox).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: agent24
+          POSTGRES_PASSWORD: agent24_dev_password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agent24"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      rabbitmq:
+        image: rabbitmq:4.4-management
+        env:
+          RABBITMQ_DEFAULT_USER: agent24
+          RABBITMQ_DEFAULT_PASS: agent24_dev_password
+        ports:
+          - 5672:5672
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q check_port_connectivity"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 12
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Agent24.sln
+
+      - name: Build
+        run: dotnet build Agent24.sln --no-restore -c Release
+
+      - name: Tests
+        run: dotnet test Agent24.sln --no-build -c Release --logger "trx;LogFileName=results.trx"
+
+      - name: Audit des vulnérabilités des dépendances
+        run: |
+          dotnet list Agent24.sln package --vulnerable --include-transitive 2>&1 | tee audit.txt
+          if grep -q "has the following vulnerable packages" audit.txt; then
+            echo "Des dépendances vulnérables ont été détectées."
+            exit 1
+          fi
+
+      - name: Publier les résultats de test
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: "**/results.trx"

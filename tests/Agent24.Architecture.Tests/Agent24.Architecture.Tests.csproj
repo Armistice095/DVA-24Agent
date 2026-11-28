@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.SharedKernel/Agent24.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Application.Abstractions/Agent24.Application.Abstractions.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Contracts/Agent24.Tenancy.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Domain/Agent24.Tenancy.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Application/Agent24.Tenancy.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Tenancy/Agent24.Tenancy.Infrastructure/Agent24.Tenancy.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Contracts/Agent24.Channels.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Domain/Agent24.Channels.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Application/Agent24.Channels.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Infrastructure/Agent24.Channels.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Conversations/Agent24.Conversations.Contracts/Agent24.Conversations.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Conversations/Agent24.Conversations.Domain/Agent24.Conversations.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Conversations/Agent24.Conversations.Application/Agent24.Conversations.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Conversations/Agent24.Conversations.Infrastructure/Agent24.Conversations.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Agent/Agent24.Agent.Contracts/Agent24.Agent.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Agent/Agent24.Agent.Domain/Agent24.Agent.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Agent/Agent24.Agent.Application/Agent24.Agent.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Agent/Agent24.Agent.Infrastructure/Agent24.Agent.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Catalog/Agent24.Catalog.Contracts/Agent24.Catalog.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Catalog/Agent24.Catalog.Domain/Agent24.Catalog.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Catalog/Agent24.Catalog.Application/Agent24.Catalog.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Catalog/Agent24.Catalog.Infrastructure/Agent24.Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Orders/Agent24.Orders.Contracts/Agent24.Orders.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Orders/Agent24.Orders.Domain/Agent24.Orders.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Orders/Agent24.Orders.Application/Agent24.Orders.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Orders/Agent24.Orders.Infrastructure/Agent24.Orders.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Modules/Payments/Agent24.Payments.Contracts/Agent24.Payments.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/Payments/Agent24.Payments.Domain/Agent24.Payments.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Payments/Agent24.Payments.Application/Agent24.Payments.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Payments/Agent24.Payments.Infrastructure/Agent24.Payments.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

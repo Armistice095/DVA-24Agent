@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.SharedKernel/Agent24.SharedKernel.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Application.Abstractions/Agent24.Application.Abstractions.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Domain/Agent24.Channels.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Application/Agent24.Channels.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Channels/Agent24.Channels.Infrastructure/Agent24.Channels.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

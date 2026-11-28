@@ -1,0 +1,55 @@
+{
+  // Environnement de développement cloud (GitHub Codespaces) de 24Agent.
+  // Le conteneur "app" porte le SDK .NET 10 ; PostgreSQL, Redis, RabbitMQ et Seq viennent de deploy/dev/docker-compose.yml.
+  "name": "24Agent",
+  "dockerComposeFile": [
+    "../deploy/dev/docker-compose.yml",
+    "docker-compose.devcontainer.yml"
+  ],
+  "service": "app",
+  "runServices": ["app", "postgres", "redis", "rabbitmq", "seq"],
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+
+  // Crée deploy/dev/.env (non versionné) à partir de l'exemple s'il n'existe pas : docker compose en a besoin.
+  "initializeCommand": "[ -f deploy/dev/.env ] || cp deploy/dev/.env.example deploy/dev/.env",
+
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0", "additionalVersions": "" },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "forwardPorts": [5080, "rabbitmq:15672", "seq:80", "postgres:5432"],
+  "portsAttributes": {
+    "5080": { "label": "API 24Agent", "onAutoForward": "notify" },
+    "15672": { "label": "RabbitMQ (management)", "onAutoForward": "silent" },
+    "80": { "label": "Seq (logs et traces)", "onAutoForward": "silent" },
+    "5432": { "label": "PostgreSQL", "onAutoForward": "silent" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "ms-azuretools.vscode-docker",
+        "humao.rest-client",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "Agent24.sln",
+        "files.eol": "\n",
+        "editor.formatOnSave": true,
+        "omnisharp.enableRoslynAnalyzers": true
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md", "docs/JOURNAL.md"]
+    }
+  },
+
+  "hostRequirements": { "cpus": 2, "memory": "8gb" }
+}

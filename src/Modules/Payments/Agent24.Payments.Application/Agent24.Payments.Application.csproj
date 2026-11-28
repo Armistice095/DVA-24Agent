@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Agent24.Payments.Domain/Agent24.Payments.Domain.csproj" />
+    <ProjectReference Include="../Agent24.Payments.Contracts/Agent24.Payments.Contracts.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Agent24.Application.Abstractions/Agent24.Application.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

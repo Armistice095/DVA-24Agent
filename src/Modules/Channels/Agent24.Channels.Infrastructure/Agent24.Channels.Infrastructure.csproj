@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <ProjectReference Include="../Agent24.Channels.Application/Agent24.Channels.Application.csproj" />
+    <ProjectReference Include="../Agent24.Channels.Domain/Agent24.Channels.Domain.csproj" />
+    <ProjectReference Include="../Agent24.Channels.Contracts/Agent24.Channels.Contracts.csproj" />
+    <ProjectReference Include="../../../BuildingBlocks/Agent24.Infrastructure.Core/Agent24.Infrastructure.Core.csproj" />
+  </ItemGroup>
+
+</Project>

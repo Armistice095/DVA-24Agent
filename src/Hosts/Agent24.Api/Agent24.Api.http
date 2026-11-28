@@ -1,0 +1,131 @@
+# Requêtes de test de l'API 24Agent, à lancer dans VS Code avec l'extension « REST Client » (humao.rest-client).
+# Cliquer sur « Send Request » au-dessus de chaque requête (ou Ctrl+Alt+R).
+#
+# Prérequis : API démarrée (dotnet run --project src/Hosts/Agent24.Api), db:migrate et db:seed exécutés.
+# Le mot de passe n'est PAS dans ce fichier : il est lu dans le fichier .env placé à côté (ignoré par Git).
+# Créer src/Hosts/Agent24.Api/.env avec une seule ligne :  AGENT24_SEED_PASSWORD=le-mot-de-passe-du-seed
+
+@baseUrl = http://localhost:5080
+@email = owner@24agent.local
+@password = {{$dotenv AGENT24_SEED_PASSWORD}}
+
+###############################################################################
+# 0. Santé de l'API
+###############################################################################
+
+GET {{baseUrl}}/health/live
+
+###############################################################################
+# 1. Connexion : retourne accessToken, refreshToken, tenantId, userId, role.
+#    Les jetons sont réutilisés automatiquement par les requêtes suivantes.
+###############################################################################
+
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+@accessToken = {{login.response.body.accessToken}}
+@refreshToken = {{login.response.body.refreshToken}}
+
+###############################################################################
+# 2. Qui suis-je ? Doit renvoyer le tenantId lu dans le JWT (CS-M0.4).
+###############################################################################
+
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+###############################################################################
+# 3. Rafraîchir le jeton. ATTENTION : le refresh token est à usage unique.
+#    Renvoyer cette requête une 2e fois avec le même jeton est traité comme un vol :
+#    toutes les sessions de l'utilisateur sont fermées (il faut alors refaire le login 1).
+###############################################################################
+
+# @name refresh
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+###
+
+# Nouveau jeton d'accès, issu du refresh
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{refresh.response.body.accessToken}}
+
+###############################################################################
+# 4. Mot de passe oublié, puis nouveau mot de passe.
+#    En développement, le jeton n'est PAS dans la réponse : il apparaît dans la console de l'API
+#    (ligne « [DEV] Réinitialisation du mot de passe ... jeton xxxx ») et dans Seq.
+#    Le copier dans la variable resetToken ci-dessous, puis envoyer la requête 4b.
+###############################################################################
+
+# 4a. Demande (répond toujours 202, que l'e-mail existe ou non)
+POST {{baseUrl}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+###
+
+@resetToken = COLLER-LE-JETON-ICI
+@newPassword = Nouveau-mot-de-passe-123
+
+# 4b. Nouveau mot de passe (204 si réussi). Toutes les sessions ouvertes sont fermées.
+#     Ensuite, changer @password (dans .env) ou le remettre à l'ancienne valeur par une nouvelle réinitialisation.
+POST {{baseUrl}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "{{resetToken}}",
+  "newPassword": "{{newPassword}}"
+}
+
+###############################################################################
+# 5. Cas d'erreur attendus
+###############################################################################
+
+# 5a. Mauvais mot de passe : 401 auth.invalid_credentials
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "mauvais-mot-de-passe"
+}
+
+###
+
+# 5b. Sans jeton : 401
+GET {{baseUrl}}/auth/me
+
+###
+
+# 5c. Jeton de rafraîchissement inconnu : 401 auth.invalid_refresh_token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "jeton-inexistant"
+}
+
+###
+
+# 5d. Mot de passe trop court : 400 auth.weak_password
+POST {{baseUrl}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "peu-importe",
+  "newPassword": "court"
+}
