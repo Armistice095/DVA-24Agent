@@ -16,8 +16,8 @@
 
     <!-- Authentification -->
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="7.7.3" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="7.7.3" />
+    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
 
     <!-- Observabilité -->
     <!-- Logs : Serilog vers Seq. Les traces OpenTelemetry partent vers Seq en OTLP (HTTP protobuf).
