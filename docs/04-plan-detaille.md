@@ -28,7 +28,7 @@ Légende : ⬜ à faire · 🟦 en cours · ✅ terminé · ⛔ bloqué · ⏭ r
 |---|---|---|---|---|---|
 | **Ext.** | Pistes externes | ⬜ À faire | 0/8 | n/a | 0 j |
 | **M0** | Fondations | 🟦 En cours | 21/22 | 3/4 | 7 j |
-| **M1** | Pipeline écho | ⬜ À faire | 0/20 | 0/6 | 9,5 j |
+| **M1** | Pipeline écho | 🟦 En cours | 2/20 | 0/6 | 9,5 j |
 | **M2** | Catalogue, base de connaissance et console | ⬜ À faire | 0/15 | 0/4 | 9,5 j |
 | **M3** | Agent qui répond | ⬜ À faire | 0/25 | 0/4 | 13,5 j |
 | **M4** | Escalade et mode d'attente | ⬜ À faire | 0/19 | 0/4 | 10 j |
@@ -36,7 +36,7 @@ Légende : ⬜ à faire · 🟦 en cours · ✅ terminé · ⛔ bloqué · ⏭ r
 | **M6** | Paiements FedaPay | ⬜ À faire | 0/15 | 0/4 | 10,5 j |
 | **M7** | Usage, paliers, quotas et administration | ⬜ À faire | 0/12 | 0/4 | 8,5 j |
 | **M8** | Durcissement et mise en production | ⬜ À faire | 0/19 | 0/10 | 14 j |
-| **Total** |  | **11 %** | **21/171** | **3/44** | **93 j** (≈ 18,6 sem.) |
+| **Total** |  | **12 %** | **23/171** | **3/44** | **93 j** (≈ 18,6 sem.) |
 <!-- DASHBOARD:END -->
 
 ---
@@ -113,9 +113,9 @@ Légende : ⬜ à faire · 🟦 en cours · ✅ terminé · ⛔ bloqué · ⏭ r
 **Estimation** : 9,5 j · **Début** : — · **Fin** : — · **Dépend de** : M0, X4, X5
 
 ### M1.1 Canaux : modèle et adaptateur Wuzapi *(2 j)*
-- [ ] **M1.1.1** Agrégat `ChannelConnection` ; secrets chiffrés (service de protection des secrets, AES-GCM) ; migrations du schéma `channels`. 🟦 *Code livré le 28/11 (`ChannelConnection`, `ISecretProtector` AES-256-GCM, `ChannelsSchema` avec RLS, `db:migrate`, 58 tests ajoutés dont 15 d'isolation et de schéma sur PostgreSQL) ; non compilé par Claude : build et tests à valider par Armistice (S-24).*
-- [ ] **M1.1.2** Contrat `IChannelProvider`, `ProviderCapabilities`, `PresenceState`, messages canoniques `InboundMessage` et `OutboundMessage`. 🟦 *Code livré le 28/11 (types canoniques dans `Channels.Contracts`, `IChannelProvider`, `RawWebhook` et registre dans `Channels.Application`, D-036 à D-038, 73 cas de test et 7 d'architecture ajoutés) ; non compilé par Claude : build et tests à valider par Armistice (S-27).*
-- [ ] **M1.1.3** `WuzapiChannelProvider` : lecture des webhooks (texte, image, document, audio), envoi texte, image et document, présence, accusé de lecture ; résilience Polly.
+- [x] **M1.1.1** Agrégat `ChannelConnection` ; secrets chiffrés (service de protection des secrets, AES-GCM) ; migrations du schéma `channels`. *(Validé le 28/11 : build sans avertissement, 261 tests verts dont l'isolation sur PostgreSQL.)*
+- [x] **M1.1.2** Contrat `IChannelProvider`, `ProviderCapabilities`, `PresenceState`, messages canoniques `InboundMessage` et `OutboundMessage`. *(Validé le 28/11 : build sans avertissement, 261 tests verts.)*
+- [ ] **M1.1.3** `WuzapiChannelProvider` : lecture des webhooks (texte, image, document, audio), envoi texte, image et document, présence, accusé de lecture ; résilience Polly. 🟦 *Code livré le 28/11 (`Channels.Infrastructure/Wuzapi` : lecteur de webhooks, vérification HMAC ou secret d'URL, envoi texte, image et document, présence, accusé de lecture, Polly ; D-040 à D-043 ; environ 90 cas de test) ; non compilé par Claude : build et tests à valider (S-31), et capture d'un vrai webhook à comparer aux fixtures (S-30).*
 - [ ] **M1.1.4** Suivi de l'état de session Wuzapi (connecté, déconnecté) ; procédure de couplage documentée.
 
 ### M1.2 Webhook entrant *(1 j)*

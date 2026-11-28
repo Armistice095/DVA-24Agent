@@ -1,6 +1,7 @@
 using Agent24.Channels.Application.Providers;
 using Agent24.Channels.Application.Security;
 using Agent24.Channels.Infrastructure.Persistence;
+using Agent24.Channels.Infrastructure.Wuzapi;
 using Agent24.Infrastructure.Core.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,7 +28,8 @@ public static class ChannelsModule
         services.AddSingleton<ChannelSecretsService>();
 
         // Les adaptateurs de fournisseur (IChannelProvider, sans état, en singleton) sont enregistrés par leur propre
-        // extension (M1.1.3 : Wuzapi) ; le registre les découvre tous et les sert par type de canal.
+        // extension ; le registre les découvre tous et les sert par type de canal.
+        services.AddWuzapiChannel(configuration);
         services.AddSingleton<IChannelProviderRegistry, ChannelProviderRegistry>();
 
         return services;

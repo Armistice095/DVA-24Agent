@@ -40,6 +40,8 @@ dotnet run --project src/Hosts/Agent24.Worker
 Configuration : en développement, les chaînes de connexion et la clé JWT sont dans `appsettings.Development.json`.
 En production, les fournir par variables d'environnement (`ConnectionStrings__Agent24Db` avec le rôle `agent24_app`, `Jwt__Key` d'au moins 32 caractères) ; l'API refuse de démarrer sans clé valide.
 
+Wuzapi (WhatsApp de développement, D-001) : l'adaptateur n'est enregistré que si `Wuzapi:Enabled` est vrai, ce qui n'est le cas que dans `appsettings.Development.json` (`Wuzapi:BaseUrl`, par défaut http://localhost:8080). Les secrets d'une connexion Wuzapi sont `userToken` (obligatoire) et `baseUrl` (facultatif). Côté Wuzapi : `WEBHOOK_FORMAT=json`, et soit une clé HMAC (`POST /session/hmac/config`, au moins 32 caractères, égale au secret de webhook de la connexion), soit un webhook déclaré avec `?secret=<secret de webhook>`.
+
 Les secrets des tenants (jetons de canal, plus tard clés de paiement) sont chiffrés en AES-256-GCM avant d'être écrits en base. Les clés sont dans la section `SecretProtection` :
 en développement, une clé de dev est dans `appsettings.Development.json` (Api et Worker, **la même**) ; en production, générer une clé par environnement (`openssl rand -base64 32`)
 et la fournir par variables d'environnement, sans jamais la mettre dans le dépôt :
