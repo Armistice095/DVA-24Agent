@@ -23,7 +23,7 @@
     <!-- Logs : Serilog vers Seq. Les traces OpenTelemetry partent vers Seq en OTLP (HTTP protobuf).
          Pas d'instrumentation EF Core : son paquet n'existe qu'en bêta ; les commandes SQL sont tracées
          au niveau du pilote par la source « Npgsql ». -->
-    <PackageVersion Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="11.0.0" />
     <PackageVersion Include="Serilog.Sinks.Seq" Version="9.2.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
