@@ -31,7 +31,7 @@
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
 
     <!-- Résilience HTTP (Polly v8) : retry, délais et coupe-circuit des appels sortants (adaptateurs de canal, M1.1.3). -->
-    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
 
     <!-- Messagerie -->
     <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
